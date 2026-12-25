@@ -34,3 +34,8 @@ export const resources = [
   'NVIDIA Jetson', 'Motors & drivers', 'Sensors & electronics',
   'Robotics prototyping',
 ];
+
+export const contact = {
+  linkedin: 'https://www.linkedin.com/company/roboclub-gcek/home/',
+  email: 'roboclub24@gmail.com',
+};

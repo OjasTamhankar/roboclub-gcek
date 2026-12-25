@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowDownRight, ArrowRight, Menu, X } from 'lucide-react';
-import { domains, projects, resources } from './data/siteContent.js';
+import { ArrowDown, ArrowDownRight, ArrowRight, Mail, Menu, X } from 'lucide-react';
+import { contact, domains, projects, resources } from './data/siteContent.js';
 
 const links = [
   ['About', '#about'], ['Projects', '#projects'],
@@ -94,7 +94,7 @@ function Achievements() {
 }
 
 function Footer() {
-  return <footer className="footer section-pad" id="contact"><div className="container"><div className="footer-top"><div className="mini-label">04 / KEEP MAKING</div><h2>Have an idea?<br /><span>Let’s build it.</span></h2><a className="contact-mark" href="#top" aria-label="Back to top"><ArrowDownRight size={30} /></a></div><div className="footer-bottom"><a className="footer-brand" href="#top"><img src={asset('assets/roboclub-logo.png')} alt="" /><span>ROBOCLUB<small>Government College of Engineering, Karad</small></span></a><p>Robotics / Engineering / Innovation</p><span className="copyright">© {new Date().getFullYear()} ROBOCLUB GCEK</span></div><div className="footer-note">Official contact and social links can be added once verified by the club.</div></div></footer>;
+  return <footer className="footer section-pad" id="contact"><div className="container"><div className="footer-top"><div className="mini-label">04 / KEEP MAKING</div><h2>Have an idea?<br /><span>Let’s build it.</span></h2><div className="contact-options"><a href={contact.linkedin} target="_blank" rel="noreferrer"><span className="linkedin-icon" aria-hidden="true">in</span><span>Connect on LinkedIn</span><ArrowRight size={15} /></a><a href={`mailto:${contact.email}`}><Mail size={17} /><span>{contact.email}</span><ArrowRight size={15} /></a></div><a className="contact-mark" href="#top" aria-label="Back to top"><ArrowDownRight size={30} /></a></div><div className="footer-bottom"><a className="footer-brand" href="#top"><img src={asset('assets/roboclub-logo.png')} alt="" /><span>ROBOCLUB<small>Government College of Engineering, Karad</small></span></a><p>Robotics / Engineering / Innovation</p><span className="copyright">© {new Date().getFullYear()} ROBOCLUB GCEK</span></div></div></footer>;
 }
 
 export default function App() {
