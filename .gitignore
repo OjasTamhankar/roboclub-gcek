@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+/Aerothon 2025*.jpg
+/Robocon 2025*.jpg
+/RoboClub Linkedin*.png
+/RoboClub Logo.png
+/RoboClub_Website_Build_Specification.docx
+/Team Intro Robocon 2025.mp4
