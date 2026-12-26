@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowDown, ArrowDownRight, ArrowRight, Mail, Menu, X } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowDown, ArrowDownRight, ArrowRight, Mail, Menu, Play, X } from 'lucide-react';
 import { contact, domains, projects, resources } from './data/siteContent.js';
 
 const links = [
@@ -59,6 +59,17 @@ function SectionHeading({ index, label, title, dark = false }) {
   </div>;
 }
 
+function TeamVideo() {
+  const videoRef = useRef(null);
+  const [started, setStarted] = useState(false);
+  return <div className={`team-video-frame${started ? ' is-playing' : ''}`}>
+    <video ref={videoRef} className="team-video" controls preload="metadata" playsInline poster={asset('assets/Thumbnail.png')} aria-label="RoboClub Team Roboprimus introduction video from Robocon 2025" onPlay={() => setStarted(true)}>
+      <source src={asset('assets/team-intro-robocon-2025.mp4')} type="video/mp4" />Your browser does not support the video element.
+    </video>
+    {!started && <button className="video-play" type="button" onClick={() => videoRef.current?.play()} aria-label="Play the RoboClub team introduction video"><span className="video-play-icon"><Play size={25} fill="currentColor" /></span><span className="video-play-label">WATCH TEAM FILM <ArrowRight size={14} /></span></button>}
+  </div>;
+}
+
 function About() {
   return <section className="about section-pad" id="about">
     <div className="container">
@@ -68,7 +79,7 @@ function About() {
         <div className="about-copy"><p>We bring together students who want to design, build and experiment with technology. Here, ideas move beyond theory into working prototypes and engineering solutions.</p><p>Through collaborative projects, technical exploration and competitions, members gain practical experience across disciplines—while learning to stay curious, work as a team and keep improving.</p></div>
       </div>
       <div className="domain-block"><div className="mini-label">WHERE WE GET HANDS-ON</div><div className="domain-list">{domains.map((d, i) => <div key={d}><span>0{i + 1}</span>{d}<ArrowDownRight size={15} /></div>)}</div></div>
-      <div className="film-block"><div className="film-info"><div className="mini-label">MEET THE TEAM</div><h3>Built together.<br />Moving forward.</h3><p>A glimpse of the people behind Team Roboprimus and their Robocon 2025 journey.</p><span className="film-meta">TEAM INTRO · ROBOCON 2025</span></div><video className="team-video" controls preload="metadata" playsInline poster={asset('assets/robocon-team.webp')} aria-label="RoboClub Team Roboprimus introduction video from Robocon 2025"><source src={asset('assets/team-intro-robocon-2025.mp4')} type="video/mp4" />Your browser does not support the video element.</video></div>
+      <div className="film-block" id="team-film"><div className="film-info"><div className="mini-label">MEET THE TEAM</div><h3>Built together.<br />Moving forward.</h3><p>A glimpse of the people behind Team Roboprimus and their Robocon 2025 journey.</p><span className="film-meta">TEAM INTRO · ROBOCON 2025</span></div><TeamVideo /></div>
       <div className="infra-block"><div><div className="mini-label">THE WORKSPACE</div><h3>Ideas need<br />room to work.</h3></div><div className="infra-copy"><p>Our workspace is equipped with hardware and prototyping resources that help members move from ideas to working systems.</p><div className="resource-list">{resources.map((r, i) => <span key={r}><b>0{i + 1}</b>{r}</span>)}</div></div></div>
     </div>
   </section>;
