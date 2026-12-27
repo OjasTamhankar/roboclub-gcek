@@ -1,38 +1,15 @@
 import { useRef, useState } from 'react';
-import { ArrowDown, ArrowDownRight, ArrowRight, Mail, Menu, Play, X } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowRight, Mail, Play } from 'lucide-react';
+import SiteHeader from './SiteHeader.jsx';
 import { contact, domains, projects, resources } from './data/siteContent.js';
-
-const links = [
-  ['About', '#about'], ['Projects', '#projects'],
-  ['Achievements', '#achievements'], ['Contact', '#contact'],
-];
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
-
-function Header() {
-  const [open, setOpen] = useState(false);
-  return <header className="site-header">
-    <div className="nav-wrap">
-      <a className="brand" href="#top" aria-label="RoboClub, back to top">
-        <img src={asset('assets/roboclub-logo.png')} alt="" />
-        <span>ROBOCLUB<small>GCE KARAD</small></span>
-      </a>
-      <button className="menu-toggle" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>
-        {open ? <X size={22} /> : <Menu size={22} />}
-      </button>
-      <nav id="primary-navigation" className={open ? 'navigation is-open' : 'navigation'} aria-label="Main navigation">
-        {links.map(([label, href], i) => <a key={href} href={href} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}</a>)}
-        <a className="nav-cta" href="#contact" onClick={() => setOpen(false)}>Get in touch <ArrowDownRight size={15} /></a>
-      </nav>
-    </div>
-  </header>;
-}
 
 function Hero() {
   return <section className="hero" id="top">
     <div className="hero-grid" aria-hidden="true" />
     <div className="hero-inner">
       <div className="hero-copy">
-        <p className="eyebrow"><i /> Government College of Engineering, Karad</p>
+        <p className="eyebrow"><i /><strong>ROBOCLUB</strong><span>Government College of Engineering, Karad</span></p>
         <h1>We don’t just<br />imagine<span>.</span><br /><em>We build.</em></h1>
         <p className="hero-description">A student-driven community exploring robotics, engineering and innovation through hands-on development and experimentation.</p>
         <div className="hero-actions">
@@ -109,5 +86,5 @@ function Footer() {
 }
 
 export default function App() {
-  return <><Header /><main><Hero /><About /><Projects /><Achievements /></main><Footer /></>;
+  return <><SiteHeader /><main><Hero /><About /><Projects /><Achievements /></main><Footer /></>;
 }
